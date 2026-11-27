@@ -1,0 +1,11 @@
+{
+  "name": "cretan-candles-site",
+  "private": true,
+  "description": "Cretan Candles Chania website & Vercel serverless API handlers",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

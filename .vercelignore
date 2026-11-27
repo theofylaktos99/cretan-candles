@@ -1,0 +1,7 @@
+*.php
+.agents/
+*.zip
+GEMINI.md
+.git/
+.gitignore
+node_modules/

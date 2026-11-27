@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /contact.php
+
+Sitemap: https://cretancandles.gr/sitemap.xml
