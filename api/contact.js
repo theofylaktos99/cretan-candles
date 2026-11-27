@@ -124,27 +124,26 @@ async function handler(req, res) {
     return res.status(200).json({ success: true, message: 'Received' });
   }
 
-  // Timing guard (blocks direct script blasts without page timestamp or sub-second bots)
-  const tsVal = typeof data.ts === 'number' ? data.ts : Number(asString(data.ts).trim());
-  if (!Number.isFinite(tsVal) || tsVal <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: lang === 'en'
-        ? 'Session check failed. Please refresh the page and submit again.'
-        : 'Η συνεδρία της φόρμας έληξε. Παρακαλούμε ανανεώστε τη σελίδα.'
-    });
-  }
-  const elapsedSec = now / 1000 - tsVal;
-  if (elapsedSec < MIN_FILL_SECONDS) {
-    return res.status(200).json({ success: true, message: 'Received' });
-  }
-  if (elapsedSec > MAX_AGE_SECONDS || elapsedSec < -60) {
-    return res.status(400).json({
-      success: false,
-      message: lang === 'en'
-        ? 'Your form session expired. Please refresh and try again.'
-        : 'Η φόρμα έληξε. Παρακαλούμε ανανεώστε τη σελίδα και δοκιμάστε ξανά.'
-    });
+  // Timing guard (clock-skew safe: prefers client elapsedMs, falls back to ts)
+  const elapsedMs = typeof data.elapsedMs === 'number' ? data.elapsedMs : Number(asString(data.elapsedMs).trim());
+  if (Number.isFinite(elapsedMs) && elapsedMs >= 0) {
+    if (elapsedMs < MIN_FILL_SECONDS * 1000) {
+      return res.status(200).json({ success: true, message: 'Received' });
+    }
+  } else {
+    const tsVal = typeof data.ts === 'number' ? data.ts : Number(asString(data.ts).trim());
+    if (!Number.isFinite(tsVal) || tsVal <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: lang === 'en'
+          ? 'Session check failed. Please refresh the page and submit again.'
+          : 'Η συνεδρία της φόρμας έληξε. Παρακαλούμε ανανεώστε τη σελίδα.'
+      });
+    }
+    const elapsedSec = now / 1000 - tsVal;
+    if (elapsedSec >= 0 && elapsedSec < MIN_FILL_SECONDS) {
+      return res.status(200).json({ success: true, message: 'Received' });
+    }
   }
 
   const formType = cleanLine(data.formType, 40) || 'contact';

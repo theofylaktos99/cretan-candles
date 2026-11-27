@@ -1651,7 +1651,8 @@ document.addEventListener('DOMContentLoaded', () => {
         aesthetic: aesth,
         notes,
         website,
-        ts: briefLoadedAt
+        ts: briefLoadedAt,
+        elapsedMs: Math.max(0, Date.now() - briefLoadedAt * 1000)
       });
 
       if (submitBtn) submitBtn.disabled = false;
@@ -1740,7 +1741,8 @@ document.addEventListener('DOMContentLoaded', () => {
         service: srvVal,
         message: msgVal,
         website: webVal,
-        ts: tsInp && tsInp.value ? Number(tsInp.value) : Math.floor(Date.now() / 1000)
+        ts: tsInp && tsInp.value ? Number(tsInp.value) : Math.floor(Date.now() / 1000),
+        elapsedMs: tsInp && tsInp.value ? Math.max(0, Date.now() - Number(tsInp.value) * 1000) : 3000
       });
 
       if (submitBtn) submitBtn.disabled = false;
