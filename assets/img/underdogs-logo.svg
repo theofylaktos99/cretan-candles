@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="udGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3ede2" />
+      <stop offset="55%" stop-color="#e89a5c" />
+      <stop offset="100%" stop-color="#d96b38" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#000000" />
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#d96b38" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- Geometric Underdog Silhouette Emblem -->
+  <path
+    d="M17 16 L26 25 L32 23 L38 25 L47 16 L45 33 L39 42 L32 50 L25 42 L19 33 Z"
+    fill="none"
+    stroke="url(#udGlow)"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+  />
+  <!-- Inner Brow & Snout Geometry -->
+  <path
+    d="M23 32 L32 37 L41 32 M32 37 L32 45"
+    fill="none"
+    stroke="#f3ede2"
+    stroke-opacity="0.72"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Focused Ember Eyes -->
+  <circle cx="26.5" cy="31" r="1.9" fill="#d96b38" />
+  <circle cx="37.5" cy="31" r="1.9" fill="#d96b38" />
+</svg>
